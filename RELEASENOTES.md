@@ -20,6 +20,13 @@
 -->
 ## Release Notes for cordova-plugin-chromecast
 
+### 4.0.0 (2026-12-22)
+
+* (ios) BREAKING - Replaced CocoaPods with Swift Package Manager
+    * Requires cordova-ios 8.0.0+, Xcode 16+ and NodeJS 20.17+
+    * Minimum iOS deployment target is now 16.0
+    * Google Cast iOS SDK remains 4.8.6
+
 ### 3.2.0 (2024-12-03)
 
 * Update dependencies
