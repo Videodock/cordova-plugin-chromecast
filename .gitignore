@@ -138,3 +138,8 @@ Temporary Items
 node_modules
 
 package-lock.json
+
+### Swift Package Manager
+.build
+.swiftpm
+Package.resolved

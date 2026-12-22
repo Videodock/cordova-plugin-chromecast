@@ -35,12 +35,24 @@ Replace `_APP_ID_` with your receiver application id.
 
 ### iOS
 
-If you have trouble installing the plugin or running the project for iOS, from `/platforms/ios/` try running:
+The native iOS code and the Google Cast SDK are installed through Swift Package Manager (SPM). There is no Podfile and no `pod install`; Xcode resolves the packages when the project is built.
+
+Requirements:
+
+* cordova-ios 8.0.0 or newer (Xcode 16+, NodeJS 20.17+)
+* iOS deployment target 16.0 or higher:
+
+```xml
+<platform name="ios">
+    <preference name="deployment-target" value="16.0" />
+</platform>
+```
+
+When migrating an existing app from cordova-ios 7, remove and re-add the iOS platform so SPM is used instead of CocoaPods:
 
 ```bash
-sudo gem install cocoapods
-pod repo update
-pod install
+cordova platform remove ios
+cordova platform add ios
 ```
 #### Privacy Manifest
 
@@ -168,7 +180,7 @@ multiple Info.plist files for different environments.
 ## Supports
 
 **Android** 4.4+ (may support lower, untested)  
-**iOS** 10.0+ (The [Google Cast iOS Sender SDK 4.5.0](https://developers.google.com/cast/docs/release-notes#september-14,-2020) says iOS 10+ but all tests on the plugin work fine for iOS 9.3.5, so it appears to work on iOs 9 anyways. :/)
+**iOS** 16.0+ ([Google Cast iOS Sender SDK 4.8.6](https://developers.google.com/cast/docs/ios_sender) is installed through Swift Package Manager and requires iOS 16)
 
 ### Quirks
 * Android 4.4 (maybe 5.x and 6.x) are not able automatically rejoin/resume a chromecast session after an app restart.  

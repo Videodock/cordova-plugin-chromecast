@@ -5,6 +5,7 @@
         version="2.0.1">
   <engines>
     <engine name="cordova" version=">=3.4.0" />
+    <engine name="cordova-ios" version=">=8.0.0" />
   </engines>
 
   <name>Cordova ChromeCast</name>
@@ -44,30 +45,12 @@
     <source-file src="src/android/ChromecastUtilities.java" target-dir="src/acidhax/cordova/chromecast" />
   </platform>
 
-  <platform name="ios">
+  <platform name="ios" package="swift">
     <config-file target="config.xml" parent="/*">
       <feature name="Chromecast">
         <param name="ios-package" value="MLPChromecast"/>
         <param name="onload" value="true" />
       </feature>
     </config-file>
-
-    <podspec>
-      <config>
-        <source url="https://cdn.cocoapods.org/"/>
-      </config>
-      <pods use-frameworks="true">
-        <pod name="google-cast-sdk" spec="~> 4.8.6" />
-      </pods>
-    </podspec>
-
-    <header-file src="src/ios/MLPChromecast.h" />
-    <source-file src="src/ios/MLPChromecast.m" />
-    <header-file src="src/ios/MLPChromecastSession.h" />
-    <source-file src="src/ios/MLPChromecastSession.m" />
-    <header-file src="src/ios/MLPCastUtilities.h" />
-    <source-file src="src/ios/MLPCastUtilities.m" />
-    <header-file src="src/ios/MLPCastRequestDelegate.h" />
-    <source-file src="src/ios/MLPCastRequestDelegate.m" />
   </platform>
 </plugin>
