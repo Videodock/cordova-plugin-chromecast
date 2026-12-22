@@ -1,6 +1,6 @@
 {
   "name": "cordova-plugin-chromecast",
-  "version": "3.5.2",
+  "version": "4.0.0",
   "packageManager": "pnpm@11.22.0",
   "scripts": {
     "host-chrome-tests": "node tests/www/chrome/host-tests.js",
